@@ -1,0 +1,33 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Catalog is publicly readable; writes require an authenticated user
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    // Users can only read and write their own profile, cart, and wishlist
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Shoppers (including guests) can create orders; signed-in users can read their own orders
+    match /orders/{orderId} {
+      allow create: if true;
+      allow read: if request.auth != null && resource.data.userId == request.auth.uid;
+    }
+
+    // Anyone can subscribe to the newsletter
+    match /newsletter_subscribers/{email} {
+      allow create, update: if true;
+      allow read: if false;
+    }
+  }
+}

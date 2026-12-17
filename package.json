@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "seed": "esbuild scripts/seedFirestore.ts --bundle --platform=node --format=esm --packages=external --outfile=node_modules/.tmp/seedFirestore.mjs && node node_modules/.tmp/seedFirestore.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.17",
